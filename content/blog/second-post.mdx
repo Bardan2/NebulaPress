@@ -1,0 +1,49 @@
+---
+title: "Mastering Tailwind CSS Transitions"
+date: "2026-02-22"
+description: "Learn how to create smooth, professional animations using only Tailwind CSS utility classes. We dive deep into timing, easing, and performance."
+tags: ["css", "tailwind", "design"]
+image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=800"
+author: "Antigravity"
+---
+
+# Mastering Tailwind CSS Transitions
+
+Animation is the "secret sauce" of modern UI/UX. It provides feedback, guides the user's eye, and makes digital interfaces feel physical and responsive. Tailwind CSS provides a suite of transition utilities that make this easy.
+
+## The Foundations of Motion
+
+In Tailwind, most animations start with the `transition` class. This tells the browser to animate property changes over time rather than jumping instantly.
+
+### Basic Transition Classes
+
+- `transition-none`: No transitions.
+- `transition-all`: Animates all properties (color, size, position).
+- `transition-colors`: Focuses on background, border, and text colors.
+- `transition-opacity`: Just for the fade effects.
+- `transition-transform`: Best for performance (Scaling, Rotating, Moving).
+
+## Customizing the Feel
+
+The "feel" of an animation is determined by its duration and easing.
+
+### Duration
+A typical UI transition should be between **150ms** and **300ms**. Anything slower feels sluggish, and anything faster might be missed. Use `duration-300` for a professional feel.
+
+### Easing (Timing Functions)
+- `ease-linear`: Constant speed.
+- `ease-in`: Starts slow, ends fast.
+- `ease-out`: Starts fast, ends slow (Great for UI entries).
+- `ease-in-out`: Slow start and end (The most natural).
+
+```html
+<button class="bg-blue-500 hover:bg-blue-600 transition-colors duration-300 ease-in-out px-4 py-2 text-white">
+  Hover Me
+</button>
+```
+
+## Performance Tips
+
+Always prefer `transition-transform` and `transition-opacity`. These properties are handled by the GPU (Compositor thread), meaning they won't trigger expensive re-paints or layouts, keeping your 60fps animations smooth as butter.
+
+Try hovering over elements in this blog to see these principles in action!

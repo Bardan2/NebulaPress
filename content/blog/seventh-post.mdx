@@ -1,0 +1,55 @@
+---
+title: "Framer Motion for Beginners"
+date: "2026-02-17"
+description: "Adding delightful animations to your React apps with Framer Motion. Learn about variants, presence, and layout animations."
+tags: ["animation", "react", "framer-motion"]
+image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=800"
+author: "Antigravity"
+---
+
+# Framer Motion for Beginners
+
+If you're building a React application and want to add animations that feel "Apple-like" or professional, Framer Motion is the industry standard. It handles everything from simple hover states to complex shared layout transitions.
+
+## The `motion` Component
+
+The core of the library is the `motion` component. You can turn any HTML element into a motion element by prefixing it:
+
+```jsx
+<motion.div animate={{ scale: 1.1 }}>
+  I'm scaling up!
+</motion.div>
+```
+
+## Key Animation Concepts
+
+### 1. Initial and Animate
+- `initial`: The starting state (e.g., `opacity: 0`).
+- `animate`: The target state (e.g., `opacity: 1`).
+
+### 2. Gestures
+Framer Motion makes it trivial to handle interactions like hovering and tapping:
+
+```jsx
+<motion.button 
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+>
+  Click Me
+</motion.button>
+```
+
+### 3. Variants
+Variants allow you to define animation "orchestrations." You can define a set of target states and trigger them by name. This is extremely useful for animating lists where items stagger in one by one.
+
+## Why we use it in this blog
+
+In this project, we use Framer Motion for:
+- **Fade-in entry**: Post cards gently slide up and fade in as you scroll.
+- **Hover effects**: Cards lift up slightly when you hover over them.
+- **Smooth Navigation**: Providing a fluid experience across pages.
+
+## Performance
+Framer Motion is highly optimized. It uses a custom-built engine to ensure animations remain smooth even when the CPU is busy with other React updates.
+
+It makes complex animations simple. Start adding some motion to your apps today!

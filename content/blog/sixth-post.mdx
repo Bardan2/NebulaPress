@@ -1,0 +1,61 @@
+---
+title: "Styling with CSS Variables"
+date: "2026-02-18"
+description: "How to use CSS variables for dynamic and maintainable themes. We explore scoping, fallback values, and integration with Tailwind CSS."
+tags: ["css", "webdev", "design"]
+image: "https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&q=80&w=800"
+author: "Antigravity"
+---
+
+# Styling with CSS Variables
+
+CSS Custom Properties, commonly known as "CSS Variables," have completely changed how we handle design systems. Gone are the days of needing complex Preprocessor (Sass/Less) logic just to change a primary color across a whole site.
+
+## Why CSS Variables Win
+
+1. **Runtime Updates**: Unlike Sass variables, CSS variables are available in the browser. You can change them via JavaScript in real-time.
+2. **Inheritance**: Variables cascade. You can redefine a variable inside a specific container, and all children will reflect that change.
+3. **No Build Step Required**: They are a native browser feature.
+
+## Best Practices for Naming
+
+Always use a logical naming convention. Don't name a variable `--blue`. Name it `--brand-primary`. This way, if you change the brand color to green later, the name still makes sense.
+
+```css
+:root {
+  --primary: #3b82f6;
+  --bg-main: #f8fafc;
+  --text-main: #1e293b;
+}
+
+/* Scoped override */
+.dark-theme {
+  --bg-main: #0f172a;
+  --text-main: #f8fafc;
+}
+```
+
+## Integrating with Tailwind CSS
+
+Tailwind CSS v4 (the version used in this project) is built heavily around CSS variables. When you define a theme in `@theme`, Tailwind generates these variables for you.
+
+### Example in this project:
+Our `globals.css` uses:
+```css
+:root {
+  --primary: oklch(0.5 0.2 250);
+}
+```
+You can then use `text-primary` or `bg-primary` anywhere in your JSX, and it will be linked directly to that variable.
+
+## The Fallback Pattern
+
+Always provide a fallback value when using variables in complex environments to ensure things don't break if a variable isn't defined.
+
+```css
+.card {
+  color: var(--card-text, #333);
+}
+```
+
+Start using CSS variables today to build more flexible and resilient themes!

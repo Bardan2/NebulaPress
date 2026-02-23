@@ -1,0 +1,49 @@
+---
+title: "React Server Components Explained"
+date: "2026-02-19"
+description: "Understanding the difference between Server and Client components in React, and when to use each for optimal performance."
+tags: ["react", "frontend", "webdev"]
+image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=800"
+author: "Antigravity"
+---
+
+# React Server Components Explained
+
+React Server Components (RSC) represent one of the biggest architectural shifts in frontend history. They allow developers to build modern, interactive UIs while drastically reducing the amount of JavaScript sent to the browser.
+
+## Server vs. Client Components
+
+The fundamental difference lies in **where** the component is executed.
+
+### Server Components
+By default, all components in the Next.js App Router are Server Components.
+- **Execution**: Runs on the server during the build or at request time.
+- **Bundle Size**: Sending zero JavaScript to the client (unless they import client components).
+- **Capabilities**: Can directly access the database or filesystem.
+
+### Client Components
+Marked with the `'use client'` directive at the top of the file.
+- **Execution**: Runs on the server initially (pre-rendering), then "hydrates" in the browser.
+- **Interactivity**: Can use hooks like `useState`, `useEffect`, and browser-only APIs.
+
+## The Mental Model
+
+Think of Server Components as the "frame" or the "fetching layer." They should handle the heavy lifting of gathering data. Think of Client Components as the "interactive islands"—the buttons, the search bars, and the carousels.
+
+### Comparison Table
+
+| Feature | Server Components | Client Components |
+| :--- | :--- | :--- |
+| Handled by | Server | Client |
+| State/Hooks | No | Yes |
+| Performance | Fast initial load | Interactive |
+| Bundle Size | Zero JS | Added to bundle |
+
+## When to Use Which?
+
+1. **Dashboard Data**: Server Component.
+2. **Search Input**: Client Component.
+3. **Blog Content**: Server Component.
+4. **DarkMode Toggle**: Client Component.
+
+Mastering this distinction is key to building lightning-fast React applications in 2026.

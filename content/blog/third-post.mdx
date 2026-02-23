@@ -1,0 +1,49 @@
+---
+title: "Next.js 15: What's New?"
+date: "2026-02-21"
+description: "A deep dive into the latest features and improvements in Next.js 15, covering Turbopack, React 19, and the new caching defaults."
+tags: ["nextjs", "react", "frontend"]
+image: "https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&q=80&w=800"
+author: "Antigravity"
+---
+
+# Next.js 15: What's New?
+
+Next.js 15 has arrived, and it brings a host of improvements designed to make development faster and more predictable. This release focuses on refining the App Router and embracing the latest React 19 features.
+
+## Major Highlights
+
+### 1. React 19 Readiness
+Next.js 15 is built to take full advantage of React 19. This includes support for the `use` hook, specialized metadata management, and improved error handling for Server Components.
+
+### 2. Turbopack (Stable)
+The Next.js local development server is now powered by Turbopack by default in many scenarios. This means iteration speeds are significantly faster, especially for large projects with many routes.
+
+### 3. Caching Changes
+One of the most significant shifts is that `GET` requests and Client-side router caches are no longer cached by default. This makes the framework much more predictable "out of the box," as you won't be surprised by stale data during development.
+
+## The Async `params` Change
+
+A critical update in Next.js 15 is how dynamic parameters are handled. In earlier versions, `params` and `searchParams` were synchronous objects. Now, they are **Promises**.
+
+### Before (Next.js 14):
+```javascript
+export default function Page({ params }) {
+  const { slug } = params;
+  // ...
+}
+```
+
+### After (Next.js 15):
+```javascript
+export default async function Page({ params }) {
+  const { slug } = await params;
+  // ...
+}
+```
+
+This change enables better performance optimizations but requires developers to update their dynamic routing logic.
+
+## Summary
+
+Next.js continues to lead the way in modern web development. With these updates, it moves closer to a more stable, performant, and dev-friendly ecosystem.
